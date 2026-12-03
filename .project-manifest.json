@@ -1,0 +1,462 @@
+{
+  "name": "弦样键盘",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "compile",
+      "paths": [
+        "domain/compile.js"
+      ],
+      "responsibility": "提供 renderScore 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "domain/demo.js"
+      ],
+      "responsibility": "提供 demo 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "envelope-config",
+      "paths": [
+        "domain/envelope-config.js"
+      ],
+      "responsibility": "提供 envelopeConfig 的领域规则或数据。",
+      "consumers": [
+        "domain/regions.js"
+      ]
+    },
+    {
+      "id": "envelope",
+      "paths": [
+        "domain/envelope.js"
+      ],
+      "responsibility": "提供 envelope、envelopeGain 的领域规则或数据。",
+      "consumers": [
+        "domain/voice.js"
+      ]
+    },
+    {
+      "id": "mapping",
+      "paths": [
+        "domain/mapping.js"
+      ],
+      "responsibility": "提供 pickRegion 的领域规则或数据。",
+      "consumers": [
+        "domain/mix.js"
+      ]
+    },
+    {
+      "id": "mix",
+      "paths": [
+        "domain/mix.js"
+      ],
+      "responsibility": "提供 mix 的领域规则或数据。",
+      "consumers": [
+        "domain/compile.js"
+      ]
+    },
+    {
+      "id": "note-score",
+      "paths": [
+        "domain/note-score.js"
+      ],
+      "responsibility": "提供 loadNotes 的领域规则或数据。",
+      "consumers": [
+        "domain/compile.js"
+      ]
+    },
+    {
+      "id": "pan",
+      "paths": [
+        "domain/pan.js"
+      ],
+      "responsibility": "提供 panGains 的领域规则或数据。",
+      "consumers": [
+        "domain/voice.js"
+      ]
+    },
+    {
+      "id": "pcm",
+      "paths": [
+        "domain/pcm.js"
+      ],
+      "responsibility": "提供 pcmData 的领域规则或数据。",
+      "consumers": [
+        "domain/samples.js"
+      ]
+    },
+    {
+      "id": "peak",
+      "paths": [
+        "domain/peak.js"
+      ],
+      "responsibility": "提供 meter 的领域规则或数据。",
+      "consumers": [
+        "domain/mix.js"
+      ]
+    },
+    {
+      "id": "pitch",
+      "paths": [
+        "domain/pitch.js"
+      ],
+      "responsibility": "提供 phaseIncrement 的领域规则或数据。",
+      "consumers": [
+        "domain/voice.js"
+      ]
+    },
+    {
+      "id": "regions",
+      "paths": [
+        "domain/regions.js"
+      ],
+      "responsibility": "提供 regions 的领域规则或数据。",
+      "consumers": [
+        "domain/compile.js"
+      ]
+    },
+    {
+      "id": "resample",
+      "paths": [
+        "domain/resample.js"
+      ],
+      "responsibility": "提供 takeSample 的领域规则或数据。",
+      "consumers": [
+        "domain/voice.js"
+      ]
+    },
+    {
+      "id": "sample-loop",
+      "paths": [
+        "domain/sample-loop.js"
+      ],
+      "responsibility": "提供 sampleLoop、wrap 的领域规则或数据。",
+      "consumers": [
+        "domain/resample.js",
+        "domain/samples.js",
+        "domain/voice.js"
+      ]
+    },
+    {
+      "id": "samples",
+      "paths": [
+        "domain/samples.js"
+      ],
+      "responsibility": "提供 loadSamples 的领域规则或数据。",
+      "consumers": [
+        "domain/compile.js"
+      ]
+    },
+    {
+      "id": "trace-report",
+      "paths": [
+        "domain/trace-report.js"
+      ],
+      "responsibility": "提供 report 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "voice-budget",
+      "paths": [
+        "domain/voice-budget.js"
+      ],
+      "responsibility": "提供 eviction 的领域规则或数据。",
+      "consumers": [
+        "domain/mix.js"
+      ]
+    },
+    {
+      "id": "voice",
+      "paths": [
+        "domain/voice.js"
+      ],
+      "responsibility": "提供 makeVoice、voiceEnded、readVoice 的领域规则或数据。",
+      "consumers": [
+        "domain/mix.js"
+      ]
+    },
+    {
+      "id": "wave",
+      "paths": [
+        "domain/wave.js"
+      ],
+      "responsibility": "提供 encodeWave 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "catalog",
+      "name": "建立采样目录",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compile",
+        "samples",
+        "regions"
+      ],
+      "steps": [
+        "使用示例输入进入 compile 的处理流程",
+        "由 samples、regions 生成或检查业务结果"
+      ],
+      "success": "拒绝重复采样 ID。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- catalog"
+    },
+    {
+      "id": "keymap",
+      "name": "键位与力度选样",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compile",
+        "mapping",
+        "regions",
+        "mix"
+      ],
+      "steps": [
+        "使用示例输入进入 compile 的处理流程",
+        "由 mapping、regions、mix 生成或检查业务结果"
+      ],
+      "success": "相邻示例音符依其所在力度层选中毡弦或明弦。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- keymap"
+    },
+    {
+      "id": "hole",
+      "name": "未映射按键",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "mix",
+        "mapping",
+        "trace-report"
+      ],
+      "steps": [
+        "使用示例输入进入 mix 的处理流程",
+        "由 mapping、trace-report 生成或检查业务结果"
+      ],
+      "success": "无区域覆盖的键记录为未覆盖，左声道保持静音。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- hole"
+    },
+    {
+      "id": "loop",
+      "name": "长音续播",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "sample-loop",
+        "voice",
+        "resample",
+        "mix"
+      ],
+      "steps": [
+        "使用示例输入进入 sample-loop 的处理流程",
+        "由 voice、resample、mix 生成或检查业务结果"
+      ],
+      "success": "音符长于原样本时，循环段中仍有持续输出。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- loop"
+    },
+    {
+      "id": "resample",
+      "name": "按键移调",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "pitch",
+        "resample",
+        "voice",
+        "mix"
+      ],
+      "steps": [
+        "使用示例输入进入 pitch 的处理流程",
+        "由 resample、voice、mix 生成或检查业务结果"
+      ],
+      "success": "同采样的两个不同目标键产生不同等时窗波形。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- resample"
+    },
+    {
+      "id": "release",
+      "name": "包络收尾",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "envelope",
+        "voice",
+        "mix"
+      ],
+      "steps": [
+        "使用示例输入进入 envelope 的处理流程",
+        "由 voice、mix 生成或检查业务结果"
+      ],
+      "success": "松键后有尾音，结束时振幅回落至接近零。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- release"
+    },
+    {
+      "id": "eviction",
+      "name": "复音预算",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "voice-budget",
+        "mix",
+        "trace-report"
+      ],
+      "steps": [
+        "使用示例输入进入 voice-budget 的处理流程",
+        "由 mix、trace-report 生成或检查业务结果"
+      ],
+      "success": "单复音位触发淘汰，足够复音位时样例声部自然结束。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- eviction"
+    },
+    {
+      "id": "panorama",
+      "name": "立体声声像",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "pan",
+        "voice",
+        "peak",
+        "mix"
+      ],
+      "steps": [
+        "使用示例输入进入 pan 的处理流程",
+        "由 voice、peak、mix 生成或检查业务结果"
+      ],
+      "success": "选中明弦的独立音符右峰值高于左峰值。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- panorama"
+    },
+    {
+      "id": "waveform",
+      "name": "WAV 封装",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "wave",
+        "compile",
+        "mix"
+      ],
+      "steps": [
+        "使用示例输入进入 wave 的处理流程",
+        "由 compile、mix 生成或检查业务结果"
+      ],
+      "success": "WAV 具有 RIFF 头，数据长度与双声道 16 位帧数吻合。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- waveform"
+    },
+    {
+      "id": "trace",
+      "name": "声部证据",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "trace-report",
+        "voice-budget",
+        "mix"
+      ],
+      "steps": [
+        "使用示例输入进入 trace-report 的处理流程",
+        "由 voice-budget、mix 生成或检查业务结果"
+      ],
+      "success": "声部清单与输入音符数量对应，采样率与素材相符。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- trace"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "catalog",
+        "name": "建立采样目录",
+        "workflow_ids": [
+          "catalog"
+        ],
+        "description": "拒绝重复采样 ID。"
+      },
+      {
+        "id": "keymap",
+        "name": "键位与力度选样",
+        "workflow_ids": [
+          "keymap"
+        ],
+        "description": "相邻示例音符依其所在力度层选中毡弦或明弦。"
+      },
+      {
+        "id": "hole",
+        "name": "未映射按键",
+        "workflow_ids": [
+          "hole"
+        ],
+        "description": "无区域覆盖的键记录为未覆盖，左声道保持静音。"
+      },
+      {
+        "id": "loop",
+        "name": "长音续播",
+        "workflow_ids": [
+          "loop"
+        ],
+        "description": "音符长于原样本时，循环段中仍有持续输出。"
+      },
+      {
+        "id": "resample",
+        "name": "按键移调",
+        "workflow_ids": [
+          "resample"
+        ],
+        "description": "同采样的两个不同目标键产生不同等时窗波形。"
+      },
+      {
+        "id": "release",
+        "name": "包络收尾",
+        "workflow_ids": [
+          "release"
+        ],
+        "description": "松键后有尾音，结束时振幅回落至接近零。"
+      },
+      {
+        "id": "eviction",
+        "name": "复音预算",
+        "workflow_ids": [
+          "eviction"
+        ],
+        "description": "单复音位触发淘汰，足够复音位时样例声部自然结束。"
+      },
+      {
+        "id": "panorama",
+        "name": "立体声声像",
+        "workflow_ids": [
+          "panorama"
+        ],
+        "description": "选中明弦的独立音符右峰值高于左峰值。"
+      },
+      {
+        "id": "waveform",
+        "name": "WAV 封装",
+        "workflow_ids": [
+          "waveform"
+        ],
+        "description": "WAV 具有 RIFF 头，数据长度与双声道 16 位帧数吻合。"
+      },
+      {
+        "id": "trace",
+        "name": "声部证据",
+        "workflow_ids": [
+          "trace"
+        ],
+        "description": "声部清单与输入音符数量对应，采样率与素材相符。"
+      }
+    ]
+  }
+}

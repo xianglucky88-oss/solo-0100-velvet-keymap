@@ -1,0 +1,52 @@
+{
+  "language": "JavaScript",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "runtime": "Node.js 22",
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "catalog",
+      "command": "npm run check -- catalog"
+    },
+    {
+      "workflow_id": "keymap",
+      "command": "npm run check -- keymap"
+    },
+    {
+      "workflow_id": "hole",
+      "command": "npm run check -- hole"
+    },
+    {
+      "workflow_id": "loop",
+      "command": "npm run check -- loop"
+    },
+    {
+      "workflow_id": "resample",
+      "command": "npm run check -- resample"
+    },
+    {
+      "workflow_id": "release",
+      "command": "npm run check -- release"
+    },
+    {
+      "workflow_id": "eviction",
+      "command": "npm run check -- eviction"
+    },
+    {
+      "workflow_id": "panorama",
+      "command": "npm run check -- panorama"
+    },
+    {
+      "workflow_id": "waveform",
+      "command": "npm run check -- waveform"
+    },
+    {
+      "workflow_id": "trace",
+      "command": "npm run check -- trace"
+    }
+  ]
+}
