@@ -1,6 +1,14 @@
+# Dependencies, build output, and test artifacts
 node_modules/
 dist/
+/build/
 coverage/
+.nyc_output/
+.cache/
+.npm/
+.eslintcache
+
+# Local environment files. Keep shareable examples.
 .env
 .env.*
 !.env.example
@@ -9,5 +17,14 @@ coverage/
 !.env.*.example
 !.env.*.sample
 !.env.*.template
+.envrc
+.envrc.*
+!.envrc.example
+!.envrc.sample
+!.envrc.template
+.direnv/
+
+# Logs and desktop metadata
 *.log
 .DS_Store
+Thumbs.db
