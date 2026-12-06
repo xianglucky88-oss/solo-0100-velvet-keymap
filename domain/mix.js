@@ -4,7 +4,7 @@ import {eviction} from './voice-budget.js';
 import {meter} from './peak.js';
 export function mix({rate, maximum, regions, notes}) {
   const length=Math.max(1,...notes.map(note=>note.end+Math.max(...regions.map(region=>Math.round(rate*region.envelope.release/1000)))));
-  const left=new Float32Array(length), right=new Float32Array(length), trace=[], active=[];
+  const left=new Float32Array(length), right=new Float32Array(length), mono=new Float32Array(length), trace=[], active=[];
   let next=0;
   for (let frame=0;frame<length;frame+=1) {
     for (let i=active.length-1;i>=0;i-=1) if (voiceEnded(active[i],frame)) {
@@ -24,8 +24,9 @@ export function mix({rate, maximum, regions, notes}) {
     }
     for (const voice of active) {
       const sample=readVoice(voice,frame);
+      mono[frame]+=sample;
       left[frame]+=sample*voice.gains[0]; right[frame]+=sample*voice.gains[1];
     }
   }
-  return {left,right,rate,trace,metrics:meter(left,right)};
+  return {left,right,mono,rate,trace,metrics:meter(left,right)};
 }
