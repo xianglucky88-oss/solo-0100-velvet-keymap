@@ -30,5 +30,11 @@
 | 立体声声像 | `npm run check -- panorama` | 选中明弦的独立音符右峰值高于左峰值。 |
 | WAV 封装 | `npm run check -- waveform` | WAV 具有 RIFF 头，数据长度与双声道 16 位帧数吻合。 |
 | 声部证据 | `npm run check -- trace` | 声部清单与输入音符数量对应，采样率与素材相符。 |
+| 踏板释音帧数 | `npm run pedal:check -- releaseFrames` | 释音帧数为原释音除以一减深度并向上取整，满踩不可释音。 |
+| 踏板最优轨 | `npm run pedal:check -- standardSolve` | 最少换档一次，12ms 取零踩，16ms 满踩；A 自然退出、B 冻在半增益。 |
+| 半踩抢位 | `npm run pedal:check -- halfPedalMechanics` | 半踩拉长释音，满踩后同类按起音时间抢掉 B、留住 A。 |
+| 抢位优先级 | `npm run pedal:check -- preemptionPriority` | 抢位依次选释音中、离键被保持、仍按住者。 |
+| 见证冲突无解 | `npm run pedal:check -- conflict` | B 见证改为 0 后两条路径各自可达却不能共存，报告首个失败帧与键击可能状态。 |
+| 踏板试奏 WAV | `npm run pedal:check -- audio` | 试听与 WAV 共用演奏入口，收尾抬踏播完尾音，RIFF 数据长度吻合。 |
 
-`npm run check` 会执行表中所有检查。样例覆盖当前交付的生产入口，全面的设备、平台和性能测试仍待展开。
+`npm run check` 会执行表中所有检查。`npm run pedal:check` 执行踏板专项断言，`npm run pedal -- solve|conflict|wav|listen|trace` 驱动具体场景。样例覆盖当前交付的生产入口，全面的设备、平台和性能测试仍待展开。

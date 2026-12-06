@@ -1,1 +1,1 @@
-{"private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node tools/build.js","start":"node server/start.js","check":"node tools/workflow.js"}}
+{"private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node tools/build.js","start":"node server/start.js","check":"node tools/workflow.js","pedal":"node tools/pedal.js","pedal:check":"node tools/pedal-check.js"}}
