@@ -65,6 +65,16 @@
       ]
     },
     {
+      "id": "lead-plan",
+      "paths": [
+        "domain/lead-plan.js"
+      ],
+      "responsibility": "提供 leadCandidate、planLeadIns 的领域规则或数据。",
+      "consumers": [
+        "domain/mix.js"
+      ]
+    },
+    {
       "id": "note-score",
       "paths": [
         "domain/note-score.js"
@@ -373,6 +383,57 @@
       "success": "声部清单与输入音符数量对应，采样率与素材相符。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- trace"
+    },
+    {
+      "id": "lead-in",
+      "name": "前导取舍",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "lead-plan",
+        "mix",
+        "compile"
+      ],
+      "steps": [
+        "使用带前导的示例输入进入 compile 的处理流程",
+        "由 lead-plan、mix 生成或检查业务结果"
+      ],
+      "success": "满幅 3/4 限幅下原校样只留甲；乙第二帧改 −3/8 后两路全留，单加乙仍被裁，同分按谱序留甲。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- lead-in"
+    },
+    {
+      "id": "alignment",
+      "name": "撞击对齐",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "lead-plan",
+        "voice",
+        "mix"
+      ],
+      "steps": [
+        "使用带前导的示例输入进入 compile 的处理流程",
+        "由 lead-plan、voice 生成或检查业务结果"
+      ],
+      "success": "不同移调率与片头裁切下两击同帧撞击，撞击帧读头精确落在各自源撞击点。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- alignment"
+    },
+    {
+      "id": "overlimit",
+      "name": "主音越限",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "lead-plan",
+        "mix",
+        "compile"
+      ],
+      "steps": [
+        "使用带前导的示例输入进入 compile 的处理流程",
+        "由 lead-plan、mix 生成或检查业务结果"
+      ],
+      "success": "不可舍的主音越限时抛出最早不能合规的前缀末帧，旧交件保留。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- overlimit"
     }
   ],
   "complexity": {
@@ -456,6 +517,30 @@
           "trace"
         ],
         "description": "声部清单与输入音符数量对应，采样率与素材相符。"
+      },
+      {
+        "id": "lead-in",
+        "name": "前导取舍",
+        "workflow_ids": [
+          "lead-in"
+        ],
+        "description": "满幅 3/4 限幅下原校样只留甲；乙第二帧改 −3/8 后两路全留，单加乙仍被裁，同分按谱序留甲。"
+      },
+      {
+        "id": "alignment",
+        "name": "撞击对齐",
+        "workflow_ids": [
+          "alignment"
+        ],
+        "description": "不同移调率与片头裁切下两击同帧撞击，撞击帧读头精确落在各自源撞击点。"
+      },
+      {
+        "id": "overlimit",
+        "name": "主音越限",
+        "workflow_ids": [
+          "overlimit"
+        ],
+        "description": "不可舍的主音越限时抛出最早不能合规的前缀末帧，旧交件保留。"
       }
     ]
   }

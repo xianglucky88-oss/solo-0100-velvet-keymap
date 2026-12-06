@@ -47,6 +47,18 @@
     {
       "workflow_id": "trace",
       "command": "npm run check -- trace"
+    },
+    {
+      "workflow_id": "lead-in",
+      "command": "npm run check -- lead-in"
+    },
+    {
+      "workflow_id": "alignment",
+      "command": "npm run check -- alignment"
+    },
+    {
+      "workflow_id": "overlimit",
+      "command": "npm run check -- overlimit"
     }
   ]
 }
