@@ -3,16 +3,16 @@ import {phaseIncrement} from './pitch.js';
 import {envelope, envelopeGain} from './envelope.js';
 import {takeSample} from './resample.js';
 import {wrap} from './sample-loop.js';
-export function makeVoice(note,region,rate) {
+export function makeHead(note,region,rate,weight) {
   const env=envelope(region.envelope,rate);
-  return {note,region,env,gains:panGains(region.pan),position:0,increment:phaseIncrement(note,region.sample,rate),deadline:note.end+env.release,strength:region.gain*note.velocity/127};
+  return {note,region,env,gains:panGains(region.pan),position:0,increment:phaseIncrement(note,region.sample,rate),deadline:note.end+env.release,strength:region.gain*note.velocity/127*weight/100};
 }
-export function voiceEnded(voice,frame) {
-  return frame>=voice.deadline || (!voice.region.sample.loop && voice.position>=voice.region.sample.pcm.length);
+export function headEnded(head,frame) {
+  return frame>=head.deadline || (!head.region.sample.loop && head.position>=head.region.sample.pcm.length);
 }
-export function readVoice(voice,frame) {
-  const source=voice.region.sample;
-  const sample=takeSample(source,voice.position)*voice.strength*envelopeGain(voice.env,voice,frame);
-  voice.position=wrap(voice.position+voice.increment,source.loop);
+export function readHead(head,frame) {
+  const source=head.region.sample;
+  const sample=takeSample(source,head.position)*head.strength*envelopeGain(head.env,head,frame);
+  head.position=wrap(head.position+head.increment,source.loop);
   return sample;
 }
