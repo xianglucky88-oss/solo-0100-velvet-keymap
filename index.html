@@ -3,5 +3,5 @@
  <body><header><h1>弦样键盘</h1><p>用键域和力度层编译采样试奏，逐条核对实际用音。</p></header>
  <main>
 <section class="surface"><h2>监听</h2><audio id="audio" controls></audio><canvas id="levels" aria-label="两声道振幅包络"></canvas><p id="meter"></p><div id="downloads"></div></section>
-<h2>声部与样本</h2><div class="data" id="voices"></div><details><summary>JSON 素材</summary><div class="controls"><button id="sample">载入示例</button><label>导入文件 <input id="upload" type="file" accept=".json,application/json"></label></div><label for="source">素材内容</label><textarea id="source" spellcheck="false" rows="6"></textarea><button id="apply">渲染试奏</button></details><p id="status" role="status"></p></main>
+<h2>声部与样本</h2><div class="data" id="voices"></div><h2>逐帧调律</h2><div class="data" id="tuning"></div><details><summary>JSON 素材</summary><div class="controls"><button id="sample">载入示例</button><button id="tuning-sample">载入整音分调律验收样例</button><label>导入文件 <input id="upload" type="file" accept=".json,application/json"></label></div><label for="source">素材内容</label><textarea id="source" spellcheck="false" rows="6"></textarea><button id="apply">渲染试奏</button></details><p id="status" role="status"></p></main>
  <script type="module" src="/ui/start.js"></script></body></html>

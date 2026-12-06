@@ -10,9 +10,12 @@ export function makeVoice(note,region,rate) {
 export function voiceEnded(voice,frame) {
   return frame>=voice.deadline || (!voice.region.sample.loop && voice.position>=voice.region.sample.pcm.length);
 }
+export function advanceVoice(voice) {
+  voice.position=wrap(voice.position+voice.increment,voice.region.sample.loop);
+}
 export function readVoice(voice,frame) {
   const source=voice.region.sample;
   const sample=takeSample(source,voice.position)*voice.strength*envelopeGain(voice.env,voice,frame);
-  voice.position=wrap(voice.position+voice.increment,source.loop);
+  advanceVoice(voice);
   return sample;
 }

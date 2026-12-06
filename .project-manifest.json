@@ -168,6 +168,48 @@
       ]
     },
     {
+      "id": "tuning",
+      "paths": [
+        "domain/tuning.js"
+      ],
+      "responsibility": "校验可选整音分调律、求解最小最坏损失并生成逐帧键组与偏差。",
+      "consumers": [
+        "domain/mix.js",
+        "tools/tuning-check.js"
+      ]
+    },
+    {
+      "id": "tuning-demo",
+      "paths": [
+        "domain/tuning-demo.js"
+      ],
+      "responsibility": "提供题目中的 C/E/G 调律验收与抢位乐句数据。",
+      "consumers": [
+        "tools/tuning-check.js",
+        "ui/start.js"
+      ]
+    },
+    {
+      "id": "schedule",
+      "paths": [
+        "domain/schedule.js"
+      ],
+      "responsibility": "按旧规则预演获位、淘汰、自然结束和逐帧声部列表。",
+      "consumers": [
+        "domain/mix.js"
+      ]
+    },
+    {
+      "id": "render-schedule",
+      "paths": [
+        "domain/render-schedule.js"
+      ],
+      "responsibility": "按逐帧偏差和松键尾音渲染已调度声部。",
+      "consumers": [
+        "domain/mix.js"
+      ]
+    },
+    {
       "id": "voice-budget",
       "paths": [
         "domain/voice-budget.js"
@@ -373,6 +415,29 @@
       "success": "声部清单与输入音符数量对应，采样率与素材相符。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- trace"
+    },
+    {
+      "id": "tuning",
+      "name": "整音分微调验收",
+      "entry": "domain/tuning-demo.js 与 tools/tuning-check.js",
+      "module_ids": [
+        "tuning",
+        "tuning-demo",
+        "schedule",
+        "render-schedule",
+        "compile",
+        "mix",
+        "wave",
+        "trace-report"
+      ],
+      "steps": [
+        "载入 8000 Hz、512 帧、C/E/G 同时起音的调律验收谱",
+        "按锚点、步幅和成对目标求最小全谱最坏损失",
+        "核对逐帧偏差、尾音、WAV PCM 证据、冲突锚点与抢位锚点停交"
+      ],
+      "success": "最坏损失为 1，E 帧 79 为 +1，帧 80 右声道读头越过源索引 80；非法锚点和非循环获位给出说明。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- tuning"
     }
   ],
   "complexity": {

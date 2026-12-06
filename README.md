@@ -23,8 +23,8 @@ Docker 构建需要本地已有 `node:22-bookworm` 镜像或能从镜像仓库�
 
 ## 使用
 
-示例自动编译。使用监听播放器与双声道波形，查看声部为何用某个样本或被淘汰，下载双声道 PCM16 WAV 及声部 JSON。「JSON 素材」中可编辑示例数据，也可上传同结构 JSON 后应用。
+示例自动编译。使用监听播放器与双声道波形，查看声部为何用某个样本或被淘汰，下载双声道 PCM16 WAV 及声部 JSON。「JSON 素材」中可编辑示例数据，也可上传同结构 JSON 后应用；「载入整音分调律验收样例」会载入可选的逐帧音分微调场景，并在页面中显示逐帧键组、偏差和最坏损失。
 
-`version` 为 1。`samples` 是带根音 `root`、采样率、单声道 `pcm` 数组和可选循环区间的采样。`regions` 提供键域、力度、音量、声像及包络。`notes` 的 `at` 和 `length` 使用毫秒。`rate` 与 `maximum` 控制成品采样率及复音位数。
+`version` 为 1。`samples` 是带根音 `root`、采样率、单声道 `pcm` 数组和可选循环区间的采样。`regions` 提供键域、力度、音量、声像及包络。`notes` 的 `at` 和 `length` 使用毫秒。`rate` 与 `maximum` 控制成品采样率及复音位数。可选 `tuning` 提供整数音分目标、权重、锚点和每帧步幅，规则与验收命令见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
 
 业务规则与可重跑的样例检查见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。

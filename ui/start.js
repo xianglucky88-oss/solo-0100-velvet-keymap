@@ -1,6 +1,7 @@
 import {byId} from './document.js';
 import {parseDraft, readDraft} from './editor.js';
 import {demo, run, mount} from './product.js';
+import {tuningAcceptanceScenario} from '../domain/tuning-demo.js';
 const editor = byId('source');
 const status = byId('status');
 const sample = () => { editor.value = JSON.stringify(demo()); };
@@ -15,6 +16,10 @@ function renderDraft() {
 }
 byId('apply').addEventListener('click', renderDraft);
 byId('sample').addEventListener('click', () => { sample(); renderDraft(); });
+byId('tuning-sample').addEventListener('click', () => {
+  editor.value = JSON.stringify(tuningAcceptanceScenario(), null, 2);
+  renderDraft();
+});
 byId('upload').addEventListener('change', async (event) => {
   const input = event.currentTarget;
   try {
