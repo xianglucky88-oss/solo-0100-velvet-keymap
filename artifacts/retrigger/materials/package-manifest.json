@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "rate": 16000,
+  "windows": {
+    "resetFrames": 1280,
+    "shortMaxFrames": 4160,
+    "inclusive": true
+  },
+  "materials": [
+    {
+      "id": "valid-retrigger",
+      "description": "新击弦叠旧余振；唯一偏移 120，真实校准增益 3/4",
+      "liveWav": "materials/valid-retrigger-live.wav",
+      "controlWav": "materials/valid-retrigger-control.wav",
+      "segmentWav": "materials/valid-retrigger-extracted-new.wav",
+      "witness": {
+        "start": 240,
+        "end": 360
+      },
+      "segment": {
+        "start": 700,
+        "end": 3100
+      },
+      "offsetCandidates": [
+        120
+      ],
+      "gainRange": {
+        "min": "1/4",
+        "max": "3/2"
+      },
+      "residualLimit": 8,
+      "expected": {
+        "status": "signed",
+        "offset": 120,
+        "gain": "3/4"
+      }
+    },
+    {
+      "id": "ghost-front-two-ghosts",
+      "description": "前窗重复母题造成两处重影；两个偏移在见证中同为零残差，片段首帧不同",
+      "liveWav": "materials/ghost-front-two-ghosts-live.wav",
+      "controlWav": "materials/ghost-front-two-ghosts-control.wav",
+      "witness": {
+        "start": 120,
+        "end": 240
+      },
+      "segment": {
+        "start": 600,
+        "end": 1080
+      },
+      "offsetCandidates": [
+        160,
+        360
+      ],
+      "gainRange": {
+        "min": "1/2",
+        "max": "1"
+      },
+      "residualLimit": 0,
+      "expected": {
+        "status": "ambiguous",
+        "firstDifferenceFrame": 0,
+        "firstDifferenceChannel": 0
+      }
+    },
+    {
+      "id": "rear-window-excludes-one-ghost",
+      "description": "前窗两重影；后窗只与偏移 A 的 1/2 增益严格一致，排除偏移 B",
+      "liveWav": "materials/rear-window-excludes-one-ghost-live.wav",
+      "controlWav": "materials/rear-window-excludes-one-ghost-control.wav",
+      "segmentWav": "materials/rear-window-excludes-one-ghost-extracted-new.wav",
+      "witnessWindows": [
+        {
+          "start": 120,
+          "end": 240
+        },
+        {
+          "start": 1400,
+          "end": 1520
+        }
+      ],
+      "segment": {
+        "start": 600,
+        "end": 1080
+      },
+      "offsetCandidates": [
+        160,
+        360
+      ],
+      "gainRange": {
+        "min": "1/2",
+        "max": "1"
+      },
+      "residualLimit": 0,
+      "expected": {
+        "status": "signed",
+        "offset": 160,
+        "gain": "1/2"
+      }
+    },
+    {
+      "id": "rear-window-two-equal-optima",
+      "description": "前后窗构造后，等优校准 A=(偏移200,1/2) 与 B=(偏移500,2/3)，残差同为100；新声首帧不同",
+      "liveWav": "materials/rear-window-two-equal-optima-live.wav",
+      "controlWav": "materials/rear-window-two-equal-optima-control.wav",
+      "witnessWindows": [
+        {
+          "start": 100,
+          "end": 102
+        },
+        {
+          "start": 120,
+          "end": 122
+        }
+      ],
+      "segment": {
+        "start": 200,
+        "end": 248
+      },
+      "offsetCandidates": [
+        200,
+        500
+      ],
+      "gainRange": {
+        "min": "1/4",
+        "max": "3/4"
+      },
+      "residualLimit": 100,
+      "expected": {
+        "status": "ambiguous",
+        "calibrations": [
+          {
+            "offset": 200,
+            "gain": "1/2"
+          },
+          {
+            "offset": 500,
+            "gain": "2/3"
+          }
+        ],
+        "firstDifferenceFrame": 0,
+        "firstDifferenceChannel": 0
+      }
+    },
+    {
+      "id": "offset-unique-gain-undetermined",
+      "description": "偏移唯一；见证窗无旧振可定增益，增益连续不敏感，但片段含旧对照，导出新声随增益变化",
+      "liveWav": "materials/offset-unique-gain-undetermined-live.wav",
+      "controlWav": "materials/offset-unique-gain-undetermined-control.wav",
+      "witness": {
+        "start": 100,
+        "end": 140
+      },
+      "segment": {
+        "start": 200,
+        "end": 248
+      },
+      "offset": 80,
+      "gainRange": {
+        "min": "1/2",
+        "max": "2"
+      },
+      "residualLimit": 0,
+      "expected": {
+        "status": "ambiguous",
+        "offsetUnique": true,
+        "gainUndetermined": true
+      }
+    }
+  ]
+}

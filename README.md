@@ -28,3 +28,14 @@ Docker 构建需要本地已有 `node:22-bookworm` 镜像或能从镜像仓库�
 `version` 为 1。`samples` 是带根音 `root`、采样率、单声道 `pcm` 数组和可选循环区间的采样。`regions` 提供键域、力度、音量、声像及包络。`notes` 的 `at` 和 `length` 使用毫秒。`rate` 与 `maximum` 控制成品采样率及复音位数。
 
 业务规则与可重跑的样例检查见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+
+## 同键短间隔复击核对
+
+另有独立的复击路跟踪、来料校准签用和 WAV 试听流水线：
+
+```sh
+npm run check:retrigger
+npm run serve:retrigger
+```
+
+打开 `http://127.0.0.1:8081/audition.html`，或直接查看 `artifacts/retrigger/audition.html`。实现与 63 项核对说明见 [`retrigger/README.md`](retrigger/README.md)。

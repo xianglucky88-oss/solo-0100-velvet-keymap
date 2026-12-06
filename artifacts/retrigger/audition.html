@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同键短间隔复击试听核对</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#172033;background:#f7f8fb}
+h1,h2{line-height:1.25}.card{background:#fff;border:1px solid #d9deea;border-radius:14px;padding:1rem 1.25rem;margin:1rem 0;box-shadow:0 2px 10px #1b2a4a0a}
+audio{width:100%;margin:.5rem 0}.ok{color:#087a3b;font-weight:700}.fail{color:#b42318;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #e4e8f2;padding:.45rem .5rem;text-align:left;vertical-align:top}
+code{background:#eef2ff;padding:.1rem .35rem;border-radius:5px}.muted{color:#5d6b85}
+</style></head><body>
+<h1>同键短间隔复击：试听与 WAV 核对</h1>
+<p class="muted">16 kHz 双声道 PCM16。空键窗口含两端：<code>1280</code>–<code>4160</code> 帧（80–260 ms），从每键最后一路抬起计起。</p>
+<div class="card"><h2>连续试听</h2><audio controls src="retrigger-audition.wav"></audio>
+<p class="muted">顺序：两指重叠 → 过早下压 → 有效复击 → 旧尾被抢；段间 75 ms 静音。</p></div>
+<section class="card"><h2>两指重叠</h2><audio controls src="01-two-finger-overlap.wav"></audio><p>第二路在第一路未抬时按下，只占键；最后一路抬起才开始空键计时，WAV 中只有首击普通样本起点。</p></section>
+<section class="card"><h2>过早下压</h2><audio controls src="02-premature-press.wav"></audio><p>空键 800/600 帧均小于 1280 帧复位时长；两次下压不击弦，第二次从最后一路抬起计为 600 帧。</p></section>
+<section class="card"><h2>有效复击</h2><audio controls src="03-valid-retrigger.wav"></audio><p>最后一路抬起后 1600 帧复击，落在含两端窗口；已签新声片段首帧精确对齐 2200 帧，旧尾继续。</p></section>
+<section class="card"><h2>旧尾被抢</h2><audio controls src="04-old-tail-stolen.wav"></audio><p>池预算 2：复击加入时最旧尾 A 在 2200 帧被抢出并截断；B 与新片段照常，A 不恢复。另附 <a href="stems/04-counterfactual-old-tail-kept.wav">未抢尾对照</a>。</p></section>
+<section class="card"><h2>自动核对结果（63/63 通过）</h2>
+<table><thead><tr><th>检查</th><th>结果</th><th>证据</th></tr></thead><tbody>
+<tr><td>WAV 来料往返 valid-retrigger</td><td class="ok">PASS</td><td><code>5200 frames / 2ch</code></td></tr>
+<tr><td>WAV 来料往返 ghost-front-two-ghosts</td><td class="ok">PASS</td><td><code>4000 frames / 2ch</code></td></tr>
+<tr><td>WAV 来料往返 rear-window-excludes-one-ghost</td><td class="ok">PASS</td><td><code>4000 frames / 2ch</code></td></tr>
+<tr><td>WAV 来料往返 rear-window-two-equal-optima</td><td class="ok">PASS</td><td><code>1024 frames / 2ch</code></td></tr>
+<tr><td>WAV 来料往返 offset-unique-gain-undetermined</td><td class="ok">PASS</td><td><code>512 frames / 2ch</code></td></tr>
+<tr><td>有效来料签用</td><td class="ok">PASS</td><td><code>唯一最优校准满足残差上限，导出的新声签用</code></td></tr>
+<tr><td>有效来料偏移唯一为给定整数 120</td><td class="ok">PASS</td><td><code>{"offset":120,"gain":"3/4 (0.750000)","gainKey":"3/4","gainNumber":0.75,"minResidualPcm":"1/2 (0.500000)","minResidualNumber":0.5,"minResidualNormalized":0.0000152587890625}</code></td></tr>
+<tr><td>有效校准残差不超上限</td><td class="ok">PASS</td><td><code>{"offset":120,"gain":"3/4 (0.750000)","gainKey":"3/4","gainNumber":0.75,"minResidualPcm":"1/2 (0.500000)","minResidualNumber":0.5,"minResidualNormalized":0.0000152587890625}</code></td></tr>
+<tr><td>有效新声片段长度为 2400 且双声道</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>有效片段首帧保留强特征</td><td class="ok">PASS</td><td><code>{"firstL":14000,"firstR":-8999.5}</code></td></tr>
+<tr><td>前窗两处重影判歧义停用</td><td class="ok">PASS</td><td><code>存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声</code></td></tr>
+<tr><td>前窗歧义给出两个等优偏移</td><td class="ok">PASS</td><td><code>[{"offset":160,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0},{"offset":360,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0}]</code></td></tr>
+<tr><td>前窗歧义首处差异在片段第0帧第1声道</td><td class="ok">PASS</td><td><code>{"segmentFrame":0,"channel":0,"values":[12000,10000],"calibrationA":{"offset":160,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0},"calibrationB":{"offset":360,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0},"explanation":"首处差异位于新声片段第 0 帧（实录材料第 600 帧）第 1 声道；校准 A 为偏移 160、增益 1/2 (0.500000)，校准 B 为偏移 360、增益 1/2 (0.500000)，二者见证最小最大绝对残差均为 0。导出新声在该</code></td></tr>
+<tr><td>前窗歧义报告含校准解释</td><td class="ok">PASS</td><td><code>首处差异位于新声片段第 0 帧（实录材料第 600 帧）第 1 声道；校准 A 为偏移 160、增益 1/2 (0.500000)，校准 B 为偏移 360、增益 1/2 (0.500000)，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 12000 与 10000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。</code></td></tr>
+<tr><td>后窗排除一处后唯一校准签用</td><td class="ok">PASS</td><td><code>唯一最优校准满足残差上限，导出的新声签用</code></td></tr>
+<tr><td>后窗排除案例最优残差为零</td><td class="ok">PASS</td><td><code>{"offset":160,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0}</code></td></tr>
+<tr><td>后窗等优双校准判歧义</td><td class="ok">PASS</td><td><code>存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声</code></td></tr>
+<tr><td>后窗双校准恰为 A=(200,1/2) 与 B=(500,2/3)</td><td class="ok">PASS</td><td><code>[{"offset":200,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"100","minResidualNumber":100,"minResidualNormalized":0.0030517578125},{"offset":500,"gain":"2/3 (0.666667)","gainKey":"2/3","gainNumber":0.6666666666666666,"minResidualPcm":"100","minResidualNumber":100,"minResidualNormalized":0.0030517578125}]</code></td></tr>
+<tr><td>后窗等优残差同为上限 100</td><td class="ok">PASS</td><td><code>{"offset":200,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"100","minResidualNumber":100,"minResidualNormalized":0.0030517578125}</code></td></tr>
+<tr><td>后窗首差异数值为 9500 vs 8000</td><td class="ok">PASS</td><td><code>[9500,8000]</code></td></tr>
+<tr><td>偏移唯一但增益不可定判歧义</td><td class="ok">PASS</td><td><code>存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声</code></td></tr>
+<tr><td>增益歧义只有一个偏移 80</td><td class="ok">PASS</td><td><code>[{"offset":80,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0},{"offset":80,"gain":"2","gainKey":"2/1","gainNumber":2,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0}]</code></td></tr>
+<tr><td>增益歧义首处差异在片段首帧</td><td class="ok">PASS</td><td><code>{"segmentFrame":0,"channel":0,"values":[11000,8000],"calibrationA":{"offset":80,"gain":"1/2 (0.500000)","gainKey":"1/2","gainNumber":0.5,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0},"calibrationB":{"offset":80,"gain":"2","gainKey":"2/1","gainNumber":2,"minResidualPcm":"0","minResidualNumber":0,"minResidualNormalized":0},"explanation":"首处差异位于新声片段第 0 帧（实录材料第 200 帧）第 1 声道；校准 A 为偏移 80、增益 1/2 (0.500000)，校准 B 为偏移 80、增益 2，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 11000 与 8000（削顶、量化前），因此校准不唯一</code></td></tr>
+<tr><td>增益歧义解释明确指出增益不敏感</td><td class="ok">PASS</td><td><code>首处差异位于新声片段第 0 帧（实录材料第 200 帧）第 1 声道；校准 A 为偏移 80、增益 1/2 (0.500000)，校准 B 为偏移 80、增益 2，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 11000 与 8000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。</code></td></tr>
+<tr><td>最小残差超上限时无合规签用</td><td class="ok">PASS</td><td><code>最小见证最大绝对残差 100 超过上限 99，停用复击来料</code></td></tr>
+<tr><td>两指重叠：首击分类 first</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>两指重叠：第二路下压不击弦但占键</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>两指重叠：第一路抬起不重置空键</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>两指重叠：最后一路抬起才计空键</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>两指重叠 WAV 只有一个声部起点</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>两指重叠 WAV 头/数据/量化与混音一致</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>两指重叠 WAV 为立体声 16kHz PCM16</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>两指重叠 WAV 可听峰值充足</td><td class="ok">PASS</td><td><code>{"peakL":10163}</code></td></tr>
+<tr><td>两指重叠普通样本相关峰在首击帧</td><td class="ok">PASS</td><td><code>{"offset":0,"score":0.9999999965288501,"expectedOffset":0,"delta":0}</code></td></tr>
+<tr><td>过早下压一：空键 800 帧 < 复位 1280</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>过早下压二：从最后一路抬起计 600 帧而非首抬后的 1800</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>过早下压均不击弦</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>过早下压后最后抬起帧为 3000</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>过早下压 WAV 仍只有首击普通声部</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>过早下压 WAV 与确定性混音逐样本一致</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>过早下压段后仍有旧尾但无新起点</td><td class="ok">PASS</td><td><code>{"rmsTail":3147.0830691557326}</code></td></tr>
+<tr><td>同帧真实顺序：先抬后压按空键 0 帧判过早</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>同帧真实顺序：先压后抬时新压路遇重叠占键</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>有效复击：空键 1600 帧落在含两端 [1280,4160]</td><td class="ok">PASS</td><td><code>{"gap":1600}</code></td></tr>
+<tr><td>有效复击使用已签片段</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>有效复击渲染含普通旧尾与片段两声部</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>片段首帧对齐实际复击帧 2200</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>有效复击 WAV 与混音逐样本一致</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>WAV 中左声道新声片段相关峰精确位于 2200</td><td class="ok">PASS</td><td><code>{"offset":2200,"score":0.8624443139269855,"expectedOffset":2200,"delta":0}</code></td></tr>
+<tr><td>WAV 中右声道新声片段相关峰精确位于 2200</td><td class="ok">PASS</td><td><code>{"offset":2200,"score":0.8355211613603265,"expectedOffset":2200,"delta":0}</code></td></tr>
+<tr><td>签用片段具有确定性哈希</td><td class="ok">PASS</td><td><code>54e13a965b7997d2a63780330a9c41d0bd233f956e67279304d37804bc29ded4</code></td></tr>
+<tr><td>空键边界 gap=1280 分类 retrigger</td><td class="ok">PASS</td><td><code>retrigger</code></td></tr>
+<tr><td>空键边界 gap=4160 分类 retrigger</td><td class="ok">PASS</td><td><code>retrigger</code></td></tr>
+<tr><td>空键边界 gap=1279 分类 early-occupancy</td><td class="ok">PASS</td><td><code>early-occupancy</code></td></tr>
+<tr><td>空键边界 gap=4161 分类 normal-reset</td><td class="ok">PASS</td><td><code>normal-reset</code></td></tr>
+<tr><td>旧尾抢出：预算 2 在复击时淘汰最旧 A</td><td class="ok">PASS</td><td><code>[{"voiceId":"voice-seq1-key60","key":60,"startFrame":0,"evictedAtFrame":2200,"timeMs":137.5,"reason":"复音池预算已满，最旧旧尾被抢","renderedFramesBeforeEviction":2200}]</code></td></tr>
+<tr><td>旧尾抢出：B 与新片段仍在池</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>旧尾抢出：被抢 A 没有恢复声部</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>旧尾被抢 WAV 与截断混音逐样本一致</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>抢尾前后对照：2200 前完全相同，2200 后 A 被截断产生差异</td><td class="ok">PASS</td><td><code>{"beforeDiff":0,"afterDiff":945.9297578430173}</code></td></tr>
+<tr><td>WAV 中被抢 A 的后段模板不在 2200 后原位出现（相关分低）</td><td class="ok">PASS</td><td><code>{"offset":2216,"score":0.014330421398583284,"expectedOffset":2200,"delta":16}</code></td></tr>
+<tr><td>合并试听 WAV 与四段拼接一致</td><td class="ok">PASS</td><td><code></code></td></tr>
+<tr><td>合并试听 WAV 规格正确</td><td class="ok">PASS</td><td><code></code></td></tr>
+</tbody></table>
+<p>完整机器报告：<a href="verification-report.json">verification-report.json</a>；来料清单：<a href="materials/package-manifest.json">materials/package-manifest.json</a>。</p></section>
+</body></html>

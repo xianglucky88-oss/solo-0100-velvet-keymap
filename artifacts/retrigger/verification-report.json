@@ -1,0 +1,826 @@
+{
+  "generatedAt": "2026-12-06T20:06:10.250Z",
+  "task": "同键短间隔复击试听与来料校准签用",
+  "constants": {
+    "rate": 16000,
+    "resetMs": 80,
+    "shortMaxMs": 260,
+    "resetFrames": 1280,
+    "shortMaxFrames": 4160
+  },
+  "checks": [
+    {
+      "name": "WAV 来料往返 valid-retrigger",
+      "ok": true,
+      "detail": "5200 frames / 2ch"
+    },
+    {
+      "name": "WAV 来料往返 ghost-front-two-ghosts",
+      "ok": true,
+      "detail": "4000 frames / 2ch"
+    },
+    {
+      "name": "WAV 来料往返 rear-window-excludes-one-ghost",
+      "ok": true,
+      "detail": "4000 frames / 2ch"
+    },
+    {
+      "name": "WAV 来料往返 rear-window-two-equal-optima",
+      "ok": true,
+      "detail": "1024 frames / 2ch"
+    },
+    {
+      "name": "WAV 来料往返 offset-unique-gain-undetermined",
+      "ok": true,
+      "detail": "512 frames / 2ch"
+    },
+    {
+      "name": "有效来料签用",
+      "ok": true,
+      "detail": "唯一最优校准满足残差上限，导出的新声签用"
+    },
+    {
+      "name": "有效来料偏移唯一为给定整数 120",
+      "ok": true,
+      "detail": "{\"offset\":120,\"gain\":\"3/4 (0.750000)\",\"gainKey\":\"3/4\",\"gainNumber\":0.75,\"minResidualPcm\":\"1/2 (0.500000)\",\"minResidualNumber\":0.5,\"minResidualNormalized\":0.0000152587890625}"
+    },
+    {
+      "name": "有效校准残差不超上限",
+      "ok": true,
+      "detail": "{\"offset\":120,\"gain\":\"3/4 (0.750000)\",\"gainKey\":\"3/4\",\"gainNumber\":0.75,\"minResidualPcm\":\"1/2 (0.500000)\",\"minResidualNumber\":0.5,\"minResidualNormalized\":0.0000152587890625}"
+    },
+    {
+      "name": "有效新声片段长度为 2400 且双声道",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "有效片段首帧保留强特征",
+      "ok": true,
+      "detail": "{\"firstL\":14000,\"firstR\":-8999.5}"
+    },
+    {
+      "name": "前窗两处重影判歧义停用",
+      "ok": true,
+      "detail": "存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声"
+    },
+    {
+      "name": "前窗歧义给出两个等优偏移",
+      "ok": true,
+      "detail": "[{\"offset\":160,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0},{\"offset\":360,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0}]"
+    },
+    {
+      "name": "前窗歧义首处差异在片段第0帧第1声道",
+      "ok": true,
+      "detail": "{\"segmentFrame\":0,\"channel\":0,\"values\":[12000,10000],\"calibrationA\":{\"offset\":160,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0},\"calibrationB\":{\"offset\":360,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0},\"explanation\":\"首处差异位于新声片段第 0 帧（实录材料第 600 帧）第 1 声道；校准 A 为偏移 160、增益 1/2 (0.500000)，校准 B 为偏移 360、增益 1/2 (0.500000)，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 12000 与 10000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。\"}"
+    },
+    {
+      "name": "前窗歧义报告含校准解释",
+      "ok": true,
+      "detail": "首处差异位于新声片段第 0 帧（实录材料第 600 帧）第 1 声道；校准 A 为偏移 160、增益 1/2 (0.500000)，校准 B 为偏移 360、增益 1/2 (0.500000)，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 12000 与 10000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。"
+    },
+    {
+      "name": "后窗排除一处后唯一校准签用",
+      "ok": true,
+      "detail": "唯一最优校准满足残差上限，导出的新声签用"
+    },
+    {
+      "name": "后窗排除案例最优残差为零",
+      "ok": true,
+      "detail": "{\"offset\":160,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0}"
+    },
+    {
+      "name": "后窗等优双校准判歧义",
+      "ok": true,
+      "detail": "存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声"
+    },
+    {
+      "name": "后窗双校准恰为 A=(200,1/2) 与 B=(500,2/3)",
+      "ok": true,
+      "detail": "[{\"offset\":200,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"100\",\"minResidualNumber\":100,\"minResidualNormalized\":0.0030517578125},{\"offset\":500,\"gain\":\"2/3 (0.666667)\",\"gainKey\":\"2/3\",\"gainNumber\":0.6666666666666666,\"minResidualPcm\":\"100\",\"minResidualNumber\":100,\"minResidualNormalized\":0.0030517578125}]"
+    },
+    {
+      "name": "后窗等优残差同为上限 100",
+      "ok": true,
+      "detail": "{\"offset\":200,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"100\",\"minResidualNumber\":100,\"minResidualNormalized\":0.0030517578125}"
+    },
+    {
+      "name": "后窗首差异数值为 9500 vs 8000",
+      "ok": true,
+      "detail": "[9500,8000]"
+    },
+    {
+      "name": "偏移唯一但增益不可定判歧义",
+      "ok": true,
+      "detail": "存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声"
+    },
+    {
+      "name": "增益歧义只有一个偏移 80",
+      "ok": true,
+      "detail": "[{\"offset\":80,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0},{\"offset\":80,\"gain\":\"2\",\"gainKey\":\"2/1\",\"gainNumber\":2,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0}]"
+    },
+    {
+      "name": "增益歧义首处差异在片段首帧",
+      "ok": true,
+      "detail": "{\"segmentFrame\":0,\"channel\":0,\"values\":[11000,8000],\"calibrationA\":{\"offset\":80,\"gain\":\"1/2 (0.500000)\",\"gainKey\":\"1/2\",\"gainNumber\":0.5,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0},\"calibrationB\":{\"offset\":80,\"gain\":\"2\",\"gainKey\":\"2/1\",\"gainNumber\":2,\"minResidualPcm\":\"0\",\"minResidualNumber\":0,\"minResidualNormalized\":0},\"explanation\":\"首处差异位于新声片段第 0 帧（实录材料第 200 帧）第 1 声道；校准 A 为偏移 80、增益 1/2 (0.500000)，校准 B 为偏移 80、增益 2，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 11000 与 8000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。\"}"
+    },
+    {
+      "name": "增益歧义解释明确指出增益不敏感",
+      "ok": true,
+      "detail": "首处差异位于新声片段第 0 帧（实录材料第 200 帧）第 1 声道；校准 A 为偏移 80、增益 1/2 (0.500000)，校准 B 为偏移 80、增益 2，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 11000 与 8000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。"
+    },
+    {
+      "name": "最小残差超上限时无合规签用",
+      "ok": true,
+      "detail": "最小见证最大绝对残差 100 超过上限 99，停用复击来料"
+    },
+    {
+      "name": "两指重叠：首击分类 first",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两指重叠：第二路下压不击弦但占键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两指重叠：第一路抬起不重置空键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两指重叠：最后一路抬起才计空键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两指重叠 WAV 只有一个声部起点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两指重叠 WAV 头/数据/量化与混音一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两指重叠 WAV 为立体声 16kHz PCM16",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两指重叠 WAV 可听峰值充足",
+      "ok": true,
+      "detail": "{\"peakL\":10163}"
+    },
+    {
+      "name": "两指重叠普通样本相关峰在首击帧",
+      "ok": true,
+      "detail": "{\"offset\":0,\"score\":0.9999999965288501,\"expectedOffset\":0,\"delta\":0}"
+    },
+    {
+      "name": "过早下压一：空键 800 帧 < 复位 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "过早下压二：从最后一路抬起计 600 帧而非首抬后的 1800",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "过早下压均不击弦",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "过早下压后最后抬起帧为 3000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "过早下压 WAV 仍只有首击普通声部",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "过早下压 WAV 与确定性混音逐样本一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "过早下压段后仍有旧尾但无新起点",
+      "ok": true,
+      "detail": "{\"rmsTail\":3147.0830691557326}"
+    },
+    {
+      "name": "同帧真实顺序：先抬后压按空键 0 帧判过早",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同帧真实顺序：先压后抬时新压路遇重叠占键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "有效复击：空键 1600 帧落在含两端 [1280,4160]",
+      "ok": true,
+      "detail": "{\"gap\":1600}"
+    },
+    {
+      "name": "有效复击使用已签片段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "有效复击渲染含普通旧尾与片段两声部",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "片段首帧对齐实际复击帧 2200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "有效复击 WAV 与混音逐样本一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "WAV 中左声道新声片段相关峰精确位于 2200",
+      "ok": true,
+      "detail": "{\"offset\":2200,\"score\":0.8624443139269855,\"expectedOffset\":2200,\"delta\":0}"
+    },
+    {
+      "name": "WAV 中右声道新声片段相关峰精确位于 2200",
+      "ok": true,
+      "detail": "{\"offset\":2200,\"score\":0.8355211613603265,\"expectedOffset\":2200,\"delta\":0}"
+    },
+    {
+      "name": "签用片段具有确定性哈希",
+      "ok": true,
+      "detail": "54e13a965b7997d2a63780330a9c41d0bd233f956e67279304d37804bc29ded4"
+    },
+    {
+      "name": "空键边界 gap=1280 分类 retrigger",
+      "ok": true,
+      "detail": "retrigger"
+    },
+    {
+      "name": "空键边界 gap=4160 分类 retrigger",
+      "ok": true,
+      "detail": "retrigger"
+    },
+    {
+      "name": "空键边界 gap=1279 分类 early-occupancy",
+      "ok": true,
+      "detail": "early-occupancy"
+    },
+    {
+      "name": "空键边界 gap=4161 分类 normal-reset",
+      "ok": true,
+      "detail": "normal-reset"
+    },
+    {
+      "name": "旧尾抢出：预算 2 在复击时淘汰最旧 A",
+      "ok": true,
+      "detail": "[{\"voiceId\":\"voice-seq1-key60\",\"key\":60,\"startFrame\":0,\"evictedAtFrame\":2200,\"timeMs\":137.5,\"reason\":\"复音池预算已满，最旧旧尾被抢\",\"renderedFramesBeforeEviction\":2200}]"
+    },
+    {
+      "name": "旧尾抢出：B 与新片段仍在池",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧尾抢出：被抢 A 没有恢复声部",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧尾被抢 WAV 与截断混音逐样本一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "抢尾前后对照：2200 前完全相同，2200 后 A 被截断产生差异",
+      "ok": true,
+      "detail": "{\"beforeDiff\":0,\"afterDiff\":945.9297578430173}"
+    },
+    {
+      "name": "WAV 中被抢 A 的后段模板不在 2200 后原位出现（相关分低）",
+      "ok": true,
+      "detail": "{\"offset\":2216,\"score\":0.014330421398583284,\"expectedOffset\":2200,\"delta\":16}"
+    },
+    {
+      "name": "合并试听 WAV 与四段拼接一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "合并试听 WAV 规格正确",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "calibration": [
+    {
+      "id": "valid-retrigger",
+      "rate": 16000,
+      "channels": 2,
+      "offsetsConsidered": [
+        120
+      ],
+      "coverageRejected": [],
+      "offsetResults": [
+        {
+          "offset": 120,
+          "candidateCount": 20237,
+          "best": [
+            {
+              "offset": 120,
+              "gain": "3/4 (0.750000)",
+              "gainKey": "3/4",
+              "gainNumber": 0.75,
+              "minResidualPcm": "1/2 (0.500000)",
+              "minResidualNumber": 0.5,
+              "minResidualNormalized": 0.0000152587890625
+            }
+          ]
+        }
+      ],
+      "minResidual": {
+        "offset": 120,
+        "gain": "3/4 (0.750000)",
+        "gainKey": "3/4",
+        "gainNumber": 0.75,
+        "minResidualPcm": "1/2 (0.500000)",
+        "minResidualNumber": 0.5,
+        "minResidualNormalized": 0.0000152587890625
+      },
+      "residualLimit": "8",
+      "residualOk": true,
+      "optimalCalibrations": [
+        {
+          "offset": 120,
+          "gain": "3/4 (0.750000)",
+          "gainKey": "3/4",
+          "gainNumber": 0.75,
+          "minResidualPcm": "1/2 (0.500000)",
+          "minResidualNumber": 0.5,
+          "minResidualNormalized": 0.0000152587890625
+        }
+      ],
+      "status": "signed",
+      "accepted": true,
+      "calibration": {
+        "offset": 120,
+        "gain": "3/4 (0.750000)",
+        "gainKey": "3/4",
+        "gainNumber": 0.75,
+        "minResidualPcm": "1/2 (0.500000)",
+        "minResidualNumber": 0.5,
+        "minResidualNormalized": 0.0000152587890625
+      },
+      "fragmentLength": 2400,
+      "outputEquivalentAcrossOptima": false,
+      "reason": "唯一最优校准满足残差上限，导出的新声签用"
+    },
+    {
+      "id": "ghost-front-two-ghosts",
+      "rate": 16000,
+      "channels": 2,
+      "offsetsConsidered": [
+        160,
+        360
+      ],
+      "coverageRejected": [],
+      "offsetResults": [
+        {
+          "offset": 160,
+          "candidateCount": 2,
+          "best": [
+            {
+              "offset": 160,
+              "gain": "1/2 (0.500000)",
+              "gainKey": "1/2",
+              "gainNumber": 0.5,
+              "minResidualPcm": "0",
+              "minResidualNumber": 0,
+              "minResidualNormalized": 0
+            }
+          ]
+        },
+        {
+          "offset": 360,
+          "candidateCount": 2,
+          "best": [
+            {
+              "offset": 360,
+              "gain": "1/2 (0.500000)",
+              "gainKey": "1/2",
+              "gainNumber": 0.5,
+              "minResidualPcm": "0",
+              "minResidualNumber": 0,
+              "minResidualNormalized": 0
+            }
+          ]
+        }
+      ],
+      "minResidual": {
+        "offset": 160,
+        "gain": "1/2 (0.500000)",
+        "gainKey": "1/2",
+        "gainNumber": 0.5,
+        "minResidualPcm": "0",
+        "minResidualNumber": 0,
+        "minResidualNormalized": 0
+      },
+      "residualLimit": "0",
+      "residualOk": true,
+      "optimalCalibrations": [
+        {
+          "offset": 160,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        },
+        {
+          "offset": 360,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        }
+      ],
+      "status": "ambiguous",
+      "accepted": false,
+      "reason": "存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声",
+      "firstDifference": {
+        "segmentFrame": 0,
+        "channel": 0,
+        "values": [
+          12000,
+          10000
+        ],
+        "calibrationA": {
+          "offset": 160,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        },
+        "calibrationB": {
+          "offset": 360,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        },
+        "explanation": "首处差异位于新声片段第 0 帧（实录材料第 600 帧）第 1 声道；校准 A 为偏移 160、增益 1/2 (0.500000)，校准 B 为偏移 360、增益 1/2 (0.500000)，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 12000 与 10000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。"
+      }
+    },
+    {
+      "id": "rear-window-excludes-one-ghost",
+      "rate": 16000,
+      "channels": 2,
+      "offsetsConsidered": [
+        160,
+        360
+      ],
+      "coverageRejected": [],
+      "offsetResults": [
+        {
+          "offset": 160,
+          "candidateCount": 2,
+          "best": [
+            {
+              "offset": 160,
+              "gain": "1/2 (0.500000)",
+              "gainKey": "1/2",
+              "gainNumber": 0.5,
+              "minResidualPcm": "0",
+              "minResidualNumber": 0,
+              "minResidualNormalized": 0
+            }
+          ]
+        },
+        {
+          "offset": 360,
+          "candidateCount": 21734,
+          "best": [
+            {
+              "offset": 360,
+              "gain": "1/2 (0.500000)",
+              "gainKey": "1/2",
+              "gainNumber": 0.5,
+              "minResidualPcm": "7801/2 (3900.500000)",
+              "minResidualNumber": 3900.5,
+              "minResidualNormalized": 0.1190338134765625
+            }
+          ]
+        }
+      ],
+      "minResidual": {
+        "offset": 160,
+        "gain": "1/2 (0.500000)",
+        "gainKey": "1/2",
+        "gainNumber": 0.5,
+        "minResidualPcm": "0",
+        "minResidualNumber": 0,
+        "minResidualNormalized": 0
+      },
+      "residualLimit": "0",
+      "residualOk": true,
+      "optimalCalibrations": [
+        {
+          "offset": 160,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        }
+      ],
+      "status": "signed",
+      "accepted": true,
+      "calibration": {
+        "offset": 160,
+        "gain": "1/2 (0.500000)",
+        "gainKey": "1/2",
+        "gainNumber": 0.5,
+        "minResidualPcm": "0",
+        "minResidualNumber": 0,
+        "minResidualNormalized": 0
+      },
+      "fragmentLength": 480,
+      "outputEquivalentAcrossOptima": false,
+      "reason": "唯一最优校准满足残差上限，导出的新声签用"
+    },
+    {
+      "id": "rear-window-two-equal-optima",
+      "rate": 16000,
+      "channels": 2,
+      "offsetsConsidered": [
+        200,
+        500
+      ],
+      "coverageRejected": [],
+      "offsetResults": [
+        {
+          "offset": 200,
+          "candidateCount": 9,
+          "best": [
+            {
+              "offset": 200,
+              "gain": "1/2 (0.500000)",
+              "gainKey": "1/2",
+              "gainNumber": 0.5,
+              "minResidualPcm": "100",
+              "minResidualNumber": 100,
+              "minResidualNormalized": 0.0030517578125
+            }
+          ]
+        },
+        {
+          "offset": 500,
+          "candidateCount": 9,
+          "best": [
+            {
+              "offset": 500,
+              "gain": "2/3 (0.666667)",
+              "gainKey": "2/3",
+              "gainNumber": 0.6666666666666666,
+              "minResidualPcm": "100",
+              "minResidualNumber": 100,
+              "minResidualNormalized": 0.0030517578125
+            }
+          ]
+        }
+      ],
+      "minResidual": {
+        "offset": 200,
+        "gain": "1/2 (0.500000)",
+        "gainKey": "1/2",
+        "gainNumber": 0.5,
+        "minResidualPcm": "100",
+        "minResidualNumber": 100,
+        "minResidualNormalized": 0.0030517578125
+      },
+      "residualLimit": "100",
+      "residualOk": true,
+      "optimalCalibrations": [
+        {
+          "offset": 200,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "100",
+          "minResidualNumber": 100,
+          "minResidualNormalized": 0.0030517578125
+        },
+        {
+          "offset": 500,
+          "gain": "2/3 (0.666667)",
+          "gainKey": "2/3",
+          "gainNumber": 0.6666666666666666,
+          "minResidualPcm": "100",
+          "minResidualNumber": 100,
+          "minResidualNormalized": 0.0030517578125
+        }
+      ],
+      "status": "ambiguous",
+      "accepted": false,
+      "reason": "存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声",
+      "firstDifference": {
+        "segmentFrame": 0,
+        "channel": 0,
+        "values": [
+          9500,
+          8000
+        ],
+        "calibrationA": {
+          "offset": 200,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "100",
+          "minResidualNumber": 100,
+          "minResidualNormalized": 0.0030517578125
+        },
+        "calibrationB": {
+          "offset": 500,
+          "gain": "2/3 (0.666667)",
+          "gainKey": "2/3",
+          "gainNumber": 0.6666666666666666,
+          "minResidualPcm": "100",
+          "minResidualNumber": 100,
+          "minResidualNormalized": 0.0030517578125
+        },
+        "explanation": "首处差异位于新声片段第 0 帧（实录材料第 200 帧）第 1 声道；校准 A 为偏移 200、增益 1/2 (0.500000)，校准 B 为偏移 500、增益 2/3 (0.666667)，二者见证最小最大绝对残差均为 100。导出新声在该点分别为 9500 与 8000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。"
+      }
+    },
+    {
+      "id": "offset-unique-gain-undetermined",
+      "rate": 16000,
+      "channels": 2,
+      "offsetsConsidered": [
+        80
+      ],
+      "coverageRejected": [],
+      "offsetResults": [
+        {
+          "offset": 80,
+          "candidateCount": 2,
+          "best": [
+            {
+              "offset": 80,
+              "gain": "1/2 (0.500000)",
+              "gainKey": "1/2",
+              "gainNumber": 0.5,
+              "minResidualPcm": "0",
+              "minResidualNumber": 0,
+              "minResidualNormalized": 0
+            },
+            {
+              "offset": 80,
+              "gain": "2",
+              "gainKey": "2/1",
+              "gainNumber": 2,
+              "minResidualPcm": "0",
+              "minResidualNumber": 0,
+              "minResidualNormalized": 0
+            }
+          ]
+        }
+      ],
+      "minResidual": {
+        "offset": 80,
+        "gain": "1/2 (0.500000)",
+        "gainKey": "1/2",
+        "gainNumber": 0.5,
+        "minResidualPcm": "0",
+        "minResidualNumber": 0,
+        "minResidualNormalized": 0
+      },
+      "residualLimit": "0",
+      "residualOk": true,
+      "optimalCalibrations": [
+        {
+          "offset": 80,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        },
+        {
+          "offset": 80,
+          "gain": "2",
+          "gainKey": "2/1",
+          "gainNumber": 2,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        }
+      ],
+      "status": "ambiguous",
+      "accepted": false,
+      "reason": "存在等优校准，但所有最优校准不能导出完全相同的逐帧逐声道新声",
+      "firstDifference": {
+        "segmentFrame": 0,
+        "channel": 0,
+        "values": [
+          11000,
+          8000
+        ],
+        "calibrationA": {
+          "offset": 80,
+          "gain": "1/2 (0.500000)",
+          "gainKey": "1/2",
+          "gainNumber": 0.5,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        },
+        "calibrationB": {
+          "offset": 80,
+          "gain": "2",
+          "gainKey": "2/1",
+          "gainNumber": 2,
+          "minResidualPcm": "0",
+          "minResidualNumber": 0,
+          "minResidualNormalized": 0
+        },
+        "explanation": "首处差异位于新声片段第 0 帧（实录材料第 200 帧）第 1 声道；校准 A 为偏移 80、增益 1/2 (0.500000)，校准 B 为偏移 80、增益 2，二者见证最小最大绝对残差均为 0。导出新声在该点分别为 11000 与 8000（削顶、量化前），因此校准不唯一且输出不一致，按规则停用。"
+      }
+    }
+  ],
+  "audition": {
+    "files": [
+      "01-two-finger-overlap.wav",
+      "02-premature-press.wav",
+      "03-valid-retrigger.wav",
+      "04-old-tail-stolen.wav",
+      "retrigger-audition.wav",
+      "stems/04-counterfactual-old-tail-kept.wav"
+    ],
+    "combinedSegments": [
+      {
+        "name": "two-finger-overlap",
+        "startFrame": 0,
+        "endFrame": 7600,
+        "startMs": 0
+      },
+      {
+        "name": "premature-press",
+        "startFrame": 8800,
+        "endFrame": 15000,
+        "startMs": 550
+      },
+      {
+        "name": "valid-retrigger",
+        "startFrame": 16200,
+        "endFrame": 22400,
+        "startMs": 1012.5
+      },
+      {
+        "name": "old-tail-stolen",
+        "startFrame": 23600,
+        "endFrame": 31800,
+        "startMs": 1475
+      }
+    ],
+    "retriggerAlignment": {
+      "eventFrame": 2200,
+      "eventMs": 137.5,
+      "segmentFirstFrameUsed": 0,
+      "fragmentSha256": "54e13a965b7997d2a63780330a9c41d0bd233f956e67279304d37804bc29ded4"
+    },
+    "evictions": [
+      {
+        "voiceId": "voice-seq1-key60",
+        "key": 60,
+        "startFrame": 0,
+        "evictedAtFrame": 2200,
+        "timeMs": 137.5,
+        "reason": "复音池预算已满，最旧旧尾被抢",
+        "renderedFramesBeforeEviction": 2200
+      }
+    ]
+  }
+}
