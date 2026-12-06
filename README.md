@@ -14,13 +14,6 @@ npm start
 
 打开 `http://127.0.0.1:8080`。端口冲突时可以执行 `PORT=8081 npm start`。如需从其他机器访问，请按部署环境设置 `HOST`。
 
-```sh
-docker build -t velvet-keymap .
-docker run --rm -p 127.0.0.1:8080:8080 velvet-keymap
-```
-
-Docker 构建需要本地已有 `node:22-bookworm` 镜像或能从镜像仓库拉取它。
-
 ## 使用
 
 示例自动编译。使用监听播放器与双声道波形，查看声部为何用某个样本或被淘汰，下载双声道 PCM16 WAV 及声部 JSON。「JSON 素材」中可编辑示例数据，也可上传同结构 JSON 后应用。
