@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>往返循环剪辑 · 弦样键盘</title><link rel="stylesheet" href="/style.css"></head>
+ <body><header><h1>整谱往返循环剪辑</h1><p>单声道 PCM16 WAV 的 smpl 类型 1 候选联选；按住走连续往返，松键经起点从末点进尾音；试听与下载 WAV 共用同一渲染方案并写入标准 cue。<a href="/">返回试奏键盘</a></p></header>
+ <main>
+ <section class="surface">
+   <h2>工单与来料</h2>
+   <div class="controls">
+     <button id="fixtures" type="button">载入题目内置 A/B 夹具</button>
+     <label>有向帧差下限（B 相对 A）<input id="threshold" type="number" value="32" min="-100000" max="100000" step="1" style="width:7rem"></label>
+     <label>复音位 <input id="maximum" type="number" value="2" min="1" max="12" step="1" style="width:5rem"></label>
+     <label>释音 ms <input id="release" type="number" value="1200" min="0" max="12000" step="10" style="width:6rem"></label>
+   </div>
+   <div class="controls">
+     <label>录音 A WAV <input id="fileA" type="file" accept=".wav,audio/wav"></label>
+     <label>录音 B WAV <input id="fileB" type="file" accept=".wav,audio/wav"></label>
+   </div>
+   <div class="controls"><button id="deliver" type="button">联选并交付</button><span id="catalogStatus" role="status"></span></div>
+   <p id="status" role="status"></p>
+ </section>
+ <section class="surface" style="margin-top:1rem">
+   <h2>试听与 WAV（同一方案）</h2>
+   <audio id="audio" controls></audio>
+   <div class="controls" id="downloads"></div>
+   <p id="summary"></p>
+   <div class="data" id="evidence"></div>
+ </section>
+ </main>
+ <script type="module" src="/ui/roundtrip-start.js"></script></body></html>

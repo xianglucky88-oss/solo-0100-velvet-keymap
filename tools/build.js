@@ -9,5 +9,5 @@ for (const tree of trees) {
 }
 await mkdir('dist', {recursive:true});
 for (const tree of ['core','domain','ui']) await cp(tree, join('dist', tree), {recursive:true});
-for (const file of ['index.html','style.css']) await cp(file, join('dist', file));
+for (const file of ['index.html','roundtrip.html','style.css']) await cp(file, join('dist', file));
 console.log('浏览器资源已构建至 dist/');

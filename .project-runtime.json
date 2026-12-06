@@ -47,6 +47,10 @@
     {
       "workflow_id": "trace",
       "command": "npm run check -- trace"
+    },
+    {
+      "workflow_id": "roundtrip",
+      "command": "npm run check -- roundtrip"
     }
   ]
 }

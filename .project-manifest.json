@@ -197,6 +197,79 @@
         "ui/product.js",
         "tools/workflow.js"
       ]
+    },
+    {
+      "id": "wav-material",
+      "paths": [
+        "domain/wav-material.js"
+      ],
+      "responsibility": "解析 RIFF/WAVE 与 smpl 类型 1 候选，提供事务式录音目录。",
+      "consumers": [
+        "domain/roundtrip-render.js",
+        "tools/roundtrip.js",
+        "tools/roundtrip-check.js",
+        "ui/roundtrip-start.js"
+      ]
+    },
+    {
+      "id": "roundtrip-loop",
+      "paths": [
+        "domain/roundtrip-loop.js"
+      ],
+      "responsibility": "提供往返连续路径状态机、插值、折返、松键出口与剪辑帧规划。",
+      "consumers": [
+        "domain/roundtrip-score.js",
+        "domain/roundtrip-render.js",
+        "tools/roundtrip-check.js"
+      ]
+    },
+    {
+      "id": "roundtrip-score",
+      "paths": [
+        "domain/roundtrip-score.js"
+      ],
+      "responsibility": "校验工单、模拟复音存活、枚举联选并产出冲突证据。",
+      "consumers": [
+        "domain/roundtrip-render.js",
+        "tools/roundtrip.js",
+        "tools/roundtrip-check.js",
+        "ui/roundtrip-start.js"
+      ]
+    },
+    {
+      "id": "roundtrip-render",
+      "paths": [
+        "domain/roundtrip-render.js"
+      ],
+      "responsibility": "提供整谱往返混音、cue 与声部证据的交付渲染。",
+      "consumers": [
+        "tools/roundtrip.js",
+        "tools/roundtrip-check.js",
+        "ui/roundtrip-start.js"
+      ]
+    },
+    {
+      "id": "cued-wave",
+      "paths": [
+        "domain/cued-wave.js"
+      ],
+      "responsibility": "编码带标准 cue 块的单声道 PCM16 WAV。",
+      "consumers": [
+        "tools/roundtrip.js",
+        "tools/roundtrip-check.js",
+        "ui/roundtrip-start.js"
+      ]
+    },
+    {
+      "id": "roundtrip-fixtures",
+      "paths": [
+        "domain/roundtrip-fixtures.js"
+      ],
+      "responsibility": "生成题目指定的两段验收夹具与工单（Node 检查与浏览器共用）。",
+      "consumers": [
+        "tools/roundtrip-check.js",
+        "ui/roundtrip-start.js"
+      ]
     }
   ],
   "workflows": [
@@ -373,6 +446,26 @@
       "success": "声部清单与输入音符数量对应，采样率与素材相符。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- trace"
+    },
+    {
+      "id": "roundtrip",
+      "name": "整谱往返循环剪辑",
+      "entry": "domain/roundtrip-render.js 与 tools/roundtrip-check.js、tools/roundtrip.js",
+      "module_ids": [
+        "wav-material",
+        "roundtrip-loop",
+        "roundtrip-score",
+        "roundtrip-render",
+        "cued-wave",
+        "roundtrip-fixtures"
+      ],
+      "steps": [
+        "解析单声道 PCM16 WAV 的 fmt/data/smpl，校验类型 1 候选并事务装载",
+        "按工单约束联选候选，用统一连续路径状态机渲染并写 cue，回读实际 WAV 对账"
+      ],
+      "success": "cue 为 122/146/138/162；32 帧差只签 (1,2)，41 帧冲突并保留旧试奏；移调跨端点与尾音前抢位验证通过。",
+      "failure": "任一 cue 帧、联选序列、冲突行为或尾音回读不符即断言失败。",
+      "verification": "npm run check -- roundtrip"
     }
   ],
   "complexity": {

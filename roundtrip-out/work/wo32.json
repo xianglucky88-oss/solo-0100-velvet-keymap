@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "rate": 8000,
+  "maximum": 2,
+  "envelope": {
+    "attack": 0,
+    "decay": 0,
+    "sustain": 1,
+    "release": 1200
+  },
+  "recordings": [
+    {
+      "id": "A",
+      "file": "../fixtures/A.wav"
+    },
+    {
+      "id": "B",
+      "file": "../fixtures/B.wav"
+    }
+  ],
+  "parts": [
+    {
+      "id": "keyA",
+      "recording": "A",
+      "at": 0,
+      "length": 10,
+      "key": 60,
+      "velocity": 127
+    },
+    {
+      "id": "keyB",
+      "recording": "B",
+      "at": 2,
+      "length": 10,
+      "key": 60,
+      "velocity": 127
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "frameDiff",
+      "from": "keyA",
+      "to": "keyB",
+      "op": "gte",
+      "frames": 32
+    }
+  ]
+}

@@ -30,5 +30,6 @@
 | 立体声声像 | `npm run check -- panorama` | 选中明弦的独立音符右峰值高于左峰值。 |
 | WAV 封装 | `npm run check -- waveform` | WAV 具有 RIFF 头，数据长度与双声道 16 位帧数吻合。 |
 | 声部证据 | `npm run check -- trace` | 声部清单与输入音符数量对应，采样率与素材相符。 |
+| 往返循环剪辑 | `npm run check -- roundtrip` | smpl 类型 1 候选联选满足帧差工单（32 签 1、2；41 冲突留旧），cue 为 122/146/138/162，回读 WAV 尾音一致；验移调跨端点与尾音前抢位、坏料保留。 |
 
 `npm run check` 会执行表中所有检查。样例覆盖当前交付的生产入口，全面的设备、平台和性能测试仍待展开。

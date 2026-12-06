@@ -1,1 +1,14 @@
-{"private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node tools/build.js","start":"node server/start.js","check":"node tools/workflow.js"}}
+{
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "start": "node server/start.js",
+    "check": "node tools/workflow.js",
+    "roundtrip": "node tools/roundtrip-check.js",
+    "roundtrip:deliver": "node tools/roundtrip.js"
+  }
+}

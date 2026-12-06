@@ -1,0 +1,60 @@
+{
+  "status": "selected",
+  "mode": "joint",
+  "idSequence": [
+    1,
+    2
+  ],
+  "assignment": {
+    "A": 1,
+    "B": 2
+  },
+  "rate": 8000,
+  "frames": 9696,
+  "wav": "/workspace/roundtrip-out/delivery/delivery.wav",
+  "cues": [
+    {
+      "id": 1,
+      "partId": "keyA",
+      "recordingId": "A",
+      "loopId": 1,
+      "frame": 122
+    },
+    {
+      "id": 2,
+      "partId": "keyB",
+      "recordingId": "B",
+      "loopId": 2,
+      "frame": 162
+    }
+  ],
+  "trace": [
+    {
+      "note": "keyA",
+      "key": 60,
+      "start": 0,
+      "sample": "A",
+      "loopId": 1,
+      "cueFrame": 122,
+      "reachedTail": true,
+      "exit": 337,
+      "reason": "自然结束"
+    },
+    {
+      "note": "keyB",
+      "key": 60,
+      "start": 16,
+      "sample": "B",
+      "loopId": 2,
+      "cueFrame": 162,
+      "reachedTail": true,
+      "exit": 369,
+      "reason": "自然结束"
+    }
+  ],
+  "metrics": {
+    "peak": 0.8528397679328918,
+    "clipped": 0
+  },
+  "catalogFailures": []
+}

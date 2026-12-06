@@ -1,0 +1,93 @@
+{
+  "status": "conflict",
+  "reason": "没有任何循环 ID 序列满足工单（共评估 4 组）",
+  "workOrder": {
+    "rate": 8000,
+    "maximum": 2
+  },
+  "constraints": [
+    {
+      "kind": "frameDiff",
+      "a": "keyA",
+      "b": "keyB",
+      "op": "gte",
+      "frames": 41,
+      "directional": "to-from"
+    }
+  ],
+  "evaluated": [
+    {
+      "idSequence": [
+        1,
+        1
+      ],
+      "assignment": {
+        "A": 1,
+        "B": 1
+      },
+      "clips": {
+        "keyA": 122,
+        "keyB": 138
+      },
+      "ok": false,
+      "failures": [
+        "约束 keyB 相对 keyA 的有向帧差 gte 41 不满足：实际 16，要求 gte 41"
+      ]
+    },
+    {
+      "idSequence": [
+        1,
+        2
+      ],
+      "assignment": {
+        "A": 1,
+        "B": 2
+      },
+      "clips": {
+        "keyA": 122,
+        "keyB": 162
+      },
+      "ok": false,
+      "failures": [
+        "约束 keyB 相对 keyA 的有向帧差 gte 41 不满足：实际 40，要求 gte 41"
+      ]
+    },
+    {
+      "idSequence": [
+        2,
+        1
+      ],
+      "assignment": {
+        "A": 2,
+        "B": 1
+      },
+      "clips": {
+        "keyA": 146,
+        "keyB": 138
+      },
+      "ok": false,
+      "failures": [
+        "约束 keyB 相对 keyA 的有向帧差 gte 41 不满足：实际 -8，要求 gte 41"
+      ]
+    },
+    {
+      "idSequence": [
+        2,
+        2
+      ],
+      "assignment": {
+        "A": 2,
+        "B": 2
+      },
+      "clips": {
+        "keyA": 146,
+        "keyB": 162
+      },
+      "ok": false,
+      "failures": [
+        "约束 keyB 相对 keyA 的有向帧差 gte 41 不满足：实际 16，要求 gte 41"
+      ]
+    }
+  ],
+  "catalogFailures": []
+}
