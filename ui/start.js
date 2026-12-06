@@ -1,6 +1,7 @@
 import {byId} from './document.js';
 import {parseDraft, readDraft} from './editor.js';
 import {demo, run, mount} from './product.js';
+import {mountHands} from './hands.js';
 const editor = byId('source');
 const status = byId('status');
 const sample = () => { editor.value = JSON.stringify(demo()); };
@@ -28,3 +29,9 @@ byId('upload').addEventListener('change', async (event) => {
 });
 sample();
 renderDraft();
+try {
+  mountHands();
+} catch (error) {
+  const status = byId('hands-status');
+  if (status) status.textContent = `双手试奏面板加载失败：${error.message}`;
+}

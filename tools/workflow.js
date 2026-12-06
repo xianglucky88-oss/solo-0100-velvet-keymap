@@ -4,6 +4,7 @@ import {demo} from '../domain/demo.js';
 import {renderScore} from '../domain/compile.js';
 import {encodeWave} from '../domain/wave.js';
 import {report} from '../domain/trace-report.js';
+import {runHandsCheck} from './hands-check.js';
 const asset=demo(), out=renderScore(asset);
 const checks={
   catalog(){assert.throws(()=>renderScore({...asset,samples:[asset.samples[0],asset.samples[0]]}),/重复/);},
@@ -15,7 +16,8 @@ const checks={
   eviction(){assert.ok(renderScore({...asset,maximum:1}).trace.some(row=>row.reason==='复音淘汰'));assert.ok(renderScore({...asset,maximum:12}).trace.every(row=>row.reason==='自然结束'));},
   panorama(){const high=renderScore({...asset,notes:[{at:0,length:200,key:60,velocity:110}]});assert.ok(high.metrics.rightPeak>high.metrics.leftPeak);},
   waveform(){const w=encodeWave(out);assert.equal(new TextDecoder().decode(w.slice(0,4)),'RIFF');assert.equal(new DataView(w.buffer).getUint32(40,true),out.left.length*4);},
-  trace(){assert.equal(report(out).voices.length,asset.notes.length);assert.equal(report(out).sampleRate,asset.rate);}
+  trace(){assert.equal(report(out).voices.length,asset.notes.length);assert.equal(report(out).sampleRate,asset.rate);},
+  hands(){runHandsCheck();}
 };
 
 const selected=process.argv[2];

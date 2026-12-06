@@ -47,6 +47,10 @@
     {
       "workflow_id": "trace",
       "command": "npm run check -- trace"
+    },
+    {
+      "workflow_id": "hands",
+      "command": "npm run check -- hands"
     }
   ]
 }

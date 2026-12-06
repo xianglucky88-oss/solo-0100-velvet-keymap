@@ -3,5 +3,6 @@
  <body><header><h1>弦样键盘</h1><p>用键域和力度层编译采样试奏，逐条核对实际用音。</p></header>
  <main>
 <section class="surface"><h2>监听</h2><audio id="audio" controls></audio><canvas id="levels" aria-label="两声道振幅包络"></canvas><p id="meter"></p><div id="downloads"></div></section>
+<section class="surface" id="hands-panel" style="margin-top:1rem"><h2>双手复音调度 · 三位试奏</h2><p id="hands-summary"></p><div class="controls" id="hands-audio"></div><h2 style="font-size:1rem">一次抢断签表（L2 先响 → 撤下 → 空位恢复）</h2><div class="data" id="hands-table" style="max-height:16rem"></div><p id="hands-status" role="status"></p></section>
 <h2>声部与样本</h2><div class="data" id="voices"></div><details><summary>JSON 素材</summary><div class="controls"><button id="sample">载入示例</button><label>导入文件 <input id="upload" type="file" accept=".json,application/json"></label></div><label for="source">素材内容</label><textarea id="source" spellcheck="false" rows="6"></textarea><button id="apply">渲染试奏</button></details><p id="status" role="status"></p></main>
  <script type="module" src="/ui/start.js"></script></body></html>

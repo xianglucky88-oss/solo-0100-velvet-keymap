@@ -197,6 +197,58 @@
         "ui/product.js",
         "tools/workflow.js"
       ]
+    },
+    {
+      "id": "hands-demo",
+      "paths": [
+        "domain/hands-demo.js"
+      ],
+      "responsibility": "提供双手共用复音位叙事试奏与边界样例素材。",
+      "consumers": [
+        "tools/hands-check.js",
+        "tools/hands-trial.js",
+        "ui/hands.js"
+      ]
+    },
+    {
+      "id": "hands-score",
+      "paths": [
+        "domain/hands-score.js"
+      ],
+      "responsibility": "提供 loadHandsScore 的双手谱归一化、保底配置与自然结束帧预演。",
+      "consumers": [
+        "domain/hands-budget.js",
+        "domain/hands-mix.js",
+        "tools/hands-check.js",
+        "ui/hands.js"
+      ]
+    },
+    {
+      "id": "hands-budget",
+      "paths": [
+        "domain/hands-budget.js"
+      ],
+      "responsibility": "提供 planHands、buildTimeline 的事件分段、硬要求诊断与加权字典序最优签表。",
+      "consumers": [
+        "domain/hands-mix.js",
+        "domain/compile.js",
+        "tools/hands-check.js",
+        "tools/hands-trial.js",
+        "ui/hands.js"
+      ]
+    },
+    {
+      "id": "hands-mix",
+      "paths": [
+        "domain/hands-mix.js"
+      ],
+      "responsibility": "提供 renderHands、renderHandsFragment、renderHandsScore 的签表渲染与逐样值片段一致性。",
+      "consumers": [
+        "domain/compile.js",
+        "tools/hands-check.js",
+        "tools/hands-trial.js",
+        "ui/hands.js"
+      ]
     }
   ],
   "workflows": [
@@ -373,6 +425,27 @@
       "success": "声部清单与输入音符数量对应，采样率与素材相符。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- trace"
+    },
+    {
+      "id": "hands",
+      "name": "双手共用复音位调度",
+      "entry": "domain/hands-budget.js、domain/hands-mix.js 与 tools/hands-check.js",
+      "module_ids": [
+        "hands-score",
+        "hands-budget",
+        "hands-mix",
+        "hands-demo",
+        "voice",
+        "wave"
+      ],
+      "steps": [
+        "以三位、每手保底一位载入双手试奏谱（左手两枚可选长音，右手后入必保音并与两枚长音同响）",
+        "按起键、松键、重点区间边界、自然结束帧分段，DP 求加权和最大、抢断最少、谱序字典序最优签表",
+        "渲染全句与片段并逐样值比对同签表 WAV，另验短样本静音结束与自然结束恰逢右手入位"
+      ],
+      "success": "零抢断放弃前段加音；一次抢断可先响、撤下并在空位恢复原相位包络；边界样例不虚占位不耗抢断；片段与全句 WAV 对应区间逐样值相等；无解报最早累计硬要求失败帧。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- hands"
     }
   ],
   "complexity": {
@@ -456,6 +529,14 @@
           "trace"
         ],
         "description": "声部清单与输入音符数量对应，采样率与素材相符。"
+      },
+      {
+        "id": "hands",
+        "name": "双手共用复音位调度",
+        "workflow_ids": [
+          "hands"
+        ],
+        "description": "每手保底与总位约束下按事件帧重分配，抢断限额内最大化重点加权帧并按抢断数、帧与谱序裁决；静音推进读头包络，片段逐样值等于同签表全句 WAV。"
       }
     ]
   }
