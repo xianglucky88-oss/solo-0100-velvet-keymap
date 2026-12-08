@@ -27,4 +27,6 @@ Docker 构建需要本地已有 `node:22-bookworm` 镜像或能从镜像仓库�
 
 `version` 为 1。`samples` 是带根音 `root`、采样率、单声道 `pcm` 数组和可选循环区间的采样。`regions` 提供键域、力度、音量、声像及包络。`notes` 的 `at` 和 `length` 使用毫秒。`rate` 与 `maximum` 控制成品采样率及复音位数。
 
+可选 `resonance` 配置成组共鸣：`pairs` 为不同音高对指定来料/循环/释音时长、增益、声像与混入前左右声道样值范围；`continuity` 指定必须连续成组的区间；`protected` 指定普通音必保区。共鸣不占复音位，散组后线性衰减、归零前沿原读头恢复。结果另含主音轨、共鸣轨、逐组独奏轨与逐帧定位数据，可分别下载 WAV。无解时报告最早不满足必保累计要求的帧。
+
 业务规则与可重跑的样例检查见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
